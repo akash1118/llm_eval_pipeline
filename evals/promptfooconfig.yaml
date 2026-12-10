@@ -1,32 +1,37 @@
 # Promptfoo configuration for the ShopEase evaluation
 #
-# STATUS: STARTER ONLY. Student Prompt 2 completes this file.
-#
-# Run every Promptfoo command from the repository root, for example:
-#   npx promptfoo@latest validate config -c evals/promptfooconfig.yaml
+# Run every command from the repository root:
+#   validate: npx promptfoo@latest validate config -c evals/promptfooconfig.yaml
+#   evaluate: npx promptfoo@latest eval -c evals/promptfooconfig.yaml --no-cache -j 2 \
+#               -o reports/evaluation-results.html -o reports/evaluation-results.json
+#   view:     npx promptfoo@latest view
 #
 # Paths that start with file:// are resolved relative to THIS file's
 # folder (evals/), not the folder you run the command from.
+#
+# API key: Promptfoo reads GEMINI_API_KEY from the environment. Locally it is
+# loaded from .env in the repository root; in CI it comes from GitHub Secrets.
 
 description: "ShopEase customer support assistant evaluation"
 
 # The shared system prompt: the same file the Python app reads.
+# Its {{query}} placeholder is filled from each test's vars.query.
 # Never copy the prompt text into this file.
 prompts:
   - file://../app/system_prompt.txt
 
 # Model under test. Must match GEMINI_MODEL in .env and DEFAULT_MODEL in app/llm.py.
-# Promptfoo reads the key from GEMINI_API_KEY (from .env locally, GitHub Secrets in CI).
 providers:
   - id: google:gemini-3.5-flash-lite
+    label: shopease-gemini-3.5-flash-lite
 
-# Customer questions and assertions live in a separate dataset file.
+# Settings applied to every test case.
+defaultTest:
+  options:
+    # LLM-as-a-judge: Gemini grades every llm-rubric assertion. Set explicitly so
+    # Promptfoo never falls back to another provider's grader. A stronger model
+    # than the one under test is used as the judge.
+    provider: google:gemini-3.8-flash
+
+# Customer questions, expected behaviour and assertions.
 tests: file://test_cases.yaml
-
-# TODO (Student Prompt 2): set the LLM-as-a-judge grader for llm-rubric, e.g.
-# defaultTest:
-#   options:
-#     provider: google:gemini-3.8-flash
-
-# TODO (Student Prompt 2): run the eval and write reports to reports/ with
-# the -o flag (HTML and JSON).

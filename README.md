@@ -15,7 +15,7 @@ Build a small customer support assistant for **ShopEase**, a fictional online st
 ## Architecture
 
 ```
-                 app/system_prompt.txt  (single source of truth, contains {{question}})
+                 app/system_prompt.txt  (single source of truth, contains {{query}})
                     │                                   │
                     ▼                                   ▼
    Python CLI (app/main.py, app/llm.py)      Promptfoo (evals/promptfooconfig.yaml
@@ -110,6 +110,25 @@ pip install -r requirements.txt
 | 3 | CI/CD gate | `.github/workflows/llm-eval.yml`, GitHub Secret `GEMINI_API_KEY` | Automatic evaluation on push and pull request |
 
 > **Not implemented yet:** none of the commands in the last column work until their stage is complete.
+
+## CI quality gate (GitHub Actions)
+
+Workflow: [.github/workflows/llm-eval.yml](.github/workflows/llm-eval.yml), shown as **ShopEase LLM Evaluation** in the Actions tab.
+
+**One-time setup: add the secret.** GitHub repository → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**. Name: `GEMINI_API_KEY`; value: your Gemini key. Never put the key in a file.
+
+**What runs.** On every push to `dev`, and every pull request targeting `dev` (testing phase; `main` will be added later), the job **Promptfoo evaluation**:
+
+1. Sets up Python 3.13, installs `requirements.txt` and checks the app imports.
+2. Sets up Node.js 24 and validates `evals/promptfooconfig.yaml` with a pinned Promptfoo version.
+3. Runs the evaluation with `GEMINI_API_KEY` from GitHub Secrets.
+4. Writes a pass/fail table to the run summary and uploads `promptfoo-reports` (HTML and JSON) as an artifact, even when the evaluation fails.
+
+**How the gate works.** Promptfoo exits with code `100` when any assertion fails. A non-zero exit code fails the step, so the job and the workflow show a red ❌.
+
+**Blocking merges (configured separately).** The workflow only reports pass or fail. To stop a pull request from merging while the evaluation fails, go to **Settings** → **Rules** → **Rulesets** → **New branch ruleset**, target `main`, enable **Require status checks to pass**, and add the check **Promptfoo evaluation**. Deployment protection is a separate setting again (environments); this workflow does not deploy anything.
+
+> Pull requests from forks do not receive repository secrets, so their evaluation fails at the secret check.
 
 ## Expected workshop outcomes
 

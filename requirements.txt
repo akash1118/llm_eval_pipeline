@@ -1,4 +1,4 @@
 # Python dependencies for the ShopEase app only.
 # Promptfoo is a Node.js tool, run with npx; it is not a Python package.
-google-genai
-python-dotenv
+google-genai>=3.9.0   # official Google Gemini SDK (from google import genai)
+python-dotenv>=1.2.4  # loads GEMINI_API_KEY and GEMINI_MODEL from .env
