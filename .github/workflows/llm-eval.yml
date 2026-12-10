@@ -1,0 +1,37 @@
+# LLM evaluation quality gate
+#
+# STATUS: SKELETON ONLY. Student Prompt 3 implements this workflow.
+#
+# For now it can only be started by hand (workflow_dispatch), so pushing
+# this skeleton does not start any automatic runs.
+#
+# The finished workflow will:
+#   1. Run on pushes and pull requests to dev and main.
+#   2. Set up Python, then install requirements.txt.
+#   3. Set up Node.js 24 for Promptfoo (run with npx, not pip).
+#   4. Read GEMINI_API_KEY from GitHub Secrets.
+#   5. Run the Promptfoo evaluation (exit code 100 = assertions failed,
+#      which fails the job and the status check).
+#   6. Upload reports/ as an artifact, even when the evaluation fails.
+#
+# Blocking merges is a separate step: mark the job's check as required in a
+# branch ruleset (Settings > Rules > Rulesets). This workflow cannot do that.
+
+name: LLM Eval
+
+on:
+  # TODO (Student Prompt 3): replace with push and pull_request triggers
+  # for the dev and main branches.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      # TODO (Student Prompt 3): checkout, setup-python, pip install,
+      # setup-node, Promptfoo evaluation, upload reports.
+      - name: Placeholder
+        run: echo "LLM evaluation workflow is not implemented yet (Student Prompt 3)."

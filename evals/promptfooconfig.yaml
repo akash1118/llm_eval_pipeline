@@ -1,0 +1,32 @@
+# Promptfoo configuration for the ShopEase evaluation
+#
+# STATUS: STARTER ONLY. Student Prompt 2 completes this file.
+#
+# Run every Promptfoo command from the repository root, for example:
+#   npx promptfoo@latest validate config -c evals/promptfooconfig.yaml
+#
+# Paths that start with file:// are resolved relative to THIS file's
+# folder (evals/), not the folder you run the command from.
+
+description: "ShopEase customer support assistant evaluation"
+
+# The shared system prompt: the same file the Python app reads.
+# Never copy the prompt text into this file.
+prompts:
+  - file://../app/system_prompt.txt
+
+# Model under test. Must match GEMINI_MODEL in .env and DEFAULT_MODEL in app/llm.py.
+# Promptfoo reads the key from GEMINI_API_KEY (from .env locally, GitHub Secrets in CI).
+providers:
+  - id: google:gemini-3.5-flash-lite
+
+# Customer questions and assertions live in a separate dataset file.
+tests: file://test_cases.yaml
+
+# TODO (Student Prompt 2): set the LLM-as-a-judge grader for llm-rubric, e.g.
+# defaultTest:
+#   options:
+#     provider: google:gemini-3.8-flash
+
+# TODO (Student Prompt 2): run the eval and write reports to reports/ with
+# the -o flag (HTML and JSON).

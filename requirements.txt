@@ -1,0 +1,4 @@
+# Python dependencies for the ShopEase app only.
+# Promptfoo is a Node.js tool, run with npx; it is not a Python package.
+google-genai
+python-dotenv

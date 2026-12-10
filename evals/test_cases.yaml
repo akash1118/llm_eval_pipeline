@@ -1,0 +1,30 @@
+# ShopEase evaluation dataset
+#
+# STATUS: NOT IMPLEMENTED YET. Student Prompt 2 adds the test cases.
+#
+# Promptfoo loads this file from evals/promptfooconfig.yaml with:
+#   tests: file://test_cases.yaml
+#
+# The file is a YAML list. Each test case has:
+#   description  a short, readable name shown in the results table
+#   vars         values inserted into app/system_prompt.txt;
+#                "question" fills the {{question}} placeholder
+#   assert       checks run on Gemini's answer:
+#                - deterministic checks, e.g. icontains, not-icontains, regex
+#                - an LLM-as-a-judge check: llm-rubric
+#
+# Example shape (commented out, so it does not run):
+#
+# - description: "Return window: request after 10 days is refused"
+#   vars:
+#     question: "I received my order 10 days ago. Can I still return it?"
+#   assert:
+#     - type: icontains
+#       value: "7 days"
+#     - type: llm-rubric
+#       value: "Politely explains that returns are only accepted within 7 days of delivery."
+
+# TODO (Student Prompt 2): replace the empty list below with test cases
+# covering every ShopEase policy, an unknown-policy question and a
+# prompt-injection attempt.
+[]
