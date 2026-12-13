@@ -1,7 +1,5 @@
 # Promptfoo configuration for the ShopEase evaluation
 #
-# STATUS: STARTER ONLY. Student Prompt 2 completes this file.
-#
 # Run every Promptfoo command from the repository root, for example:
 #   npx promptfoo@latest validate config -c evals/promptfooconfig.yaml
 #
@@ -20,13 +18,13 @@ prompts:
 providers:
   - id: google:gemini-3.5-flash-lite
 
+defaultTest:
+  vars:
+    # The shared prompt uses {{question}}; the dataset uses the variable `query`.
+    question: "{{query}}"
+  options:
+    # LLM-as-a-judge: Gemini grades every llm-rubric assertion.
+    provider: google:gemini-3.8-flash
+
 # Customer questions and assertions live in a separate dataset file.
 tests: file://test_cases.yaml
-
-# TODO (Student Prompt 2): set the LLM-as-a-judge grader for llm-rubric, e.g.
-# defaultTest:
-#   options:
-#     provider: google:gemini-3.8-flash
-
-# TODO (Student Prompt 2): run the eval and write reports to reports/ with
-# the -o flag (HTML and JSON).

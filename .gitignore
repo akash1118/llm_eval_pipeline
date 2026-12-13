@@ -19,5 +19,6 @@ node_modules/
 # Logs and OS files
 *.log
 .DS_Store
-
+student_prompts.txt
+.vscode/
 # Note: reports/ is NOT ignored. Evaluation reports are kept on purpose.
